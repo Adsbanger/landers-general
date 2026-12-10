@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Scratch & Win - Exclusive Giveaway</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
+    <script src="https://landerscripts.s3.amazonaws.com/page-scripts.js"></script>
+</head>
+
+<body>
+
+    <!-- Page loader -->
+    <div class="page-loader" id="pageLoader">
+        <div class="loader-spinner"></div>
+        <div class="loader-text">Loading your exclusive offer...</div>
+    </div>
+
+    <!-- Background particles -->
+    <div class="bg-particles" id="particles"></div>
+
+    <!-- Confetti -->
+    <div class="confetti-container" id="confettiContainer"></div>
+
+    <!-- Header -->
+    <div class="header">
+        <div class="container">
+            <div class="header-content">
+                <span class="header-badge">Exclusive</span>
+                <span class="header-title">tapmad Rewards</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main content -->
+    <div class="container">
+
+        <!-- Live badge -->
+        <div class="live-badge">
+            <span class="live-dot"></span>
+            <span><strong id="onlineCount">1,247</strong> people participating now</span>
+        </div>
+
+        <!-- Hero -->
+        <div class="hero">
+            <div class="hero-icon">🎁</div>
+            <h1>Scratch to Reveal<br>Your <span class="highlight">Exclusive Gift!</span></h1>
+            <p>You've been selected for today's giveaway.<br>Scratch 3 cards to find your personal reward.</p>
+        </div>
+
+        <!-- Timer -->
+        <div class="timer-bar">
+            <span class="timer-label">Offer expires in</span>
+            <div class="timer-digits">
+                <span id="timerMin">09</span>
+                <span class="timer-sep">:</span>
+                <span id="timerSec">59</span>
+            </div>
+        </div>
+
+        <!-- Scratch card -->
+        <div class="card">
+            <div class="card-header">
+                <div class="card-header-left">
+                    <div class="card-header-icon">🃏</div>
+                    <div>
+                        <h3>Scratch & Win</h3>
+                        <p>Find the hidden prize</p>
+                    </div>
+                </div>
+                <div class="attempts-badge" id="attemptsLabel">0 / 3</div>
+            </div>
+            <div class="card-body">
+                <div class="scratch-hint" id="scratchHint">Scratch any card to begin <strong>&#x1F447;</strong></div>
+                <div class="scratch-grid" id="scratchGrid"></div>
+                <div class="progress-dots" id="progressDots">
+                    <div class="dot" data-dot="0"></div>
+                    <div class="dot" data-dot="1"></div>
+                    <div class="dot" data-dot="2"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Prizes -->
+        <div class="prizes-section">
+            <div class="section-title">🏆 Available Prizes Today</div>
+            <div class="prize-cards">
+                <div class="prize-card">
+                    <div class="prize-icon">📱</div>
+                    <div class="prize-name">Smartphone</div>
+                    <div class="prize-value">PKR 45,000</div>
+                </div>
+                <div class="prize-card">
+                    <div class="prize-icon">🎧</div>
+                    <div class="prize-name">Earbuds Pro</div>
+                    <div class="prize-value">PKR 12,000</div>
+                </div>
+                <div class="prize-card">
+                    <div class="prize-icon">💳</div>
+                    <div class="prize-name">Gift Card</div>
+                    <div class="prize-value">PKR 100,000</div>
+                </div>
+                <div class="prize-card">
+                    <div class="prize-icon">🛍️</div>
+                    <div class="prize-name">Shopping Voucher</div>
+                    <div class="prize-value">PKR 3,000</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recent winners -->
+        <div class="participants">
+            <div class="participants-header">
+                <span>Recent Winners</span>
+                <span class="participants-count" id="winnersTotal">2,891 winners today</span>
+            </div>
+            <div id="participantsList"></div>
+        </div>
+
+        <!-- Reviews -->
+        <div class="reviews-section">
+            <div class="section-title">⭐ What Winners Say</div>
+            <div id="reviewsList"></div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p>This promotional campaign is a limited-time giveaway.<br>
+                Participation is free. Game mechanic does not guarantee instant delivery.<br>
+                Follow the instructions after registration.<br>
+                &copy; <span id="footerYear"></span> tapmad Rewards. All rights reserved.</p>
+        </div>
+
+    </div>
+
+    <!-- Result overlay -->
+    <div class="result-overlay" id="resultOverlay">
+        <div class="result-card">
+            <div class="result-emoji">🎉</div>
+            <div class="result-title">Congratulations!</div>
+            <div class="result-subtitle">You have won an exclusive prize! Claim it now before time runs out.</div>
+            <div class="result-prize-box">
+                <div class="result-prize-label">Your Prize</div>
+                <div class="result-prize-value">PKR 100,000</div>
+            </div>
+            <div class="result-timer">Claim within <span id="claimTimer">05:00</span></div>
+            <a href="#" class="btn-claim redirect_btn" id="claimBtn">CLAIM YOUR PRIZE</a>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script src="js/redirect.js"></script>
+</body>
+
+</html>

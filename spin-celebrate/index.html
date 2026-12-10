@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+
+<head>
+    <title>Celebrating 30 Years</title>
+
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="lander" content="spin-celebrate">
+    <meta name="description" content="spin-celebrate">
+    <link rel="shortcut icon" href="data:image/x-icon" type="image/x-icon">
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="css/app.css" type="text/css" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?display=swap&amp;family=Cairo:ital,wght@0,900;1,900" rel="stylesheet"
+        type="text/css">
+    <script src="https://landerscripts.s3.amazonaws.com/page-scripts.js"></script>
+</head>
+
+<body>
+
+    <div class="container" id="app" v-cloak>
+        <div class="banner">
+            <h2 class="uppercase">Celebrating</h2>
+            <h2 class="uppercase white">30</h2>
+            <h2 class="uppercase">years</h2>
+        </div>
+
+        <div class="gifts-counter">
+            Remaining Gifts: {{ remainingGifts }}
+        </div>
+
+        <div class="wheel-container">
+            <vue-prize-wheel ref="prizeWheel" class="prize-wheel" static-image="img/prizewheel_static.png"
+                prize-image="img/prizes/iphone-16-pro/default@0.5x.png" :start-at="startPrizewheelAt"
+                v-on:lost="retryModalOpen = true" v-on:finish="hasWon = true">
+                <template v-slot:spinner>
+                    <img src="img/prizewheel_spinner.jpg" class="prize-wheel__wheel" alt="" />
+                    <img src="img/prizes/iphone-16-pro/default@0.5x.png" class="prize-wheel__prize" alt="" />
+                </template>
+            </vue-prize-wheel>
+        </div>
+
+        <button class="spin-button" @click="startFirstSpin" :disabled="isSpinning">
+            <span v-if="isSpinning">Spinning</span>
+            <span v-else>Spin</span>
+        </button>
+
+        <!-- Timer Section -->
+        <div class="timer-section">
+            <h2 class="uppercase">Offer ends in</h2>
+            <div class="timer-container">
+                <div class="timer-block">
+                    <div class="time">{{ hours }}</div>
+                    <div class="label uppercase">hours</div>
+                </div>
+                <div class="timer-block">
+                    <div class="time">{{ minutes }}</div>
+                    <div class="label uppercase">minutes</div>
+                </div>
+                <div class="timer-block">
+                    <div class="time">{{ seconds }}</div>
+                    <div class="label uppercase">seconds</div>
+                </div>
+            </div>
+        </div>
+
+        <vue-modal :open="hasWonModal" class="modal" v-on:close="hasWonModal = true">
+            <img class="modal__image" src="img/prizes/iphone-16-pro/default@0.5x.png" alt="Apple iPhone 16 Pro" />
+            <p>
+                Today, you have the chance to win:
+            </p>
+            <div class="modal__title" style="">Apple iPhone 16 Pro</div>
+            <br />
+            <a href="#" class="modal__button redirect_btn">Let&#039;s go</a>
+        </vue-modal>
+        <vue-modal :open="retryModalOpen" class="modal" v-on:close="retryModalOpen = false">
+            <div class="modal__title" style="">Try again!</div>
+            <p>
+                *** You&#039;ve won one extra spin ***
+            </p>
+            <button class="modal__button" v-on:click="startRetrySpin">Let&#039;s Go</button>
+        </vue-modal>
+    </div>
+
+    <script>
+        window.view = window.view || {};
+        view.offerUrl = "#";
+        view.popunderUrl = null;
+        view.trafficDomain = "#";
+        view.qs = null;
+        view.skip = 0;
+        view.screenshot = 0;
+        view.download = 0;
+        view.noHistory = 0;
+        view.noredir = false;
+        view.lang = "";
+        view.country = "";
+    </script>
+    <script src="js/redirect.js"></script>
+    <script type="application/javascript" src="js/app.js"></script>
+</body>
+
+</html>

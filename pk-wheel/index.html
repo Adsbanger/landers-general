@@ -1,0 +1,1509 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Loyalty Program - Win Rs.100,000</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+    rel="stylesheet">
+  <script src="https://landerscripts.s3.amazonaws.com/page-scripts.js"></script>
+
+  <style>
+    :root {
+      --header-blue: #1565C0;
+      --header-blue-dark: #0D47A1;
+      --bg: #E8EDF2;
+      --card: #FFFFFF;
+      --text: #050505;
+      --secondary: #65676B;
+      --border: #CED0D4;
+      --purple: #5B2D8E;
+      --purple-dark: #2D1050;
+      --gold: #FFD700;
+      --green: #00C853;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      -webkit-tap-highlight-color: transparent;
+      overflow-x: hidden;
+      padding-bottom: 56px;
+    }
+
+    /* === TOP HEADER BAR === */
+    .top-header {
+      background: linear-gradient(180deg, var(--header-blue) 0%, var(--header-blue-dark) 100%);
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .top-header-left svg {
+      width: 24px;
+      height: 24px;
+      fill: #fff;
+    }
+
+    .top-header-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+    }
+
+    .top-header-right svg {
+      width: 22px;
+      height: 22px;
+      fill: #fff;
+    }
+
+    /* === BOTTOM PHONE NAV === */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--card);
+      border-top: 1px solid var(--border);
+      display: flex;
+      z-index: 100;
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+    .bottom-nav-item {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 6px 0 4px;
+      gap: 2px;
+      text-decoration: none;
+    }
+
+    .bottom-nav-item svg {
+      width: 22px;
+      height: 22px;
+      fill: var(--secondary);
+    }
+
+    .bottom-nav-item.active svg {
+      fill: var(--header-blue);
+    }
+
+    .bottom-nav-label {
+      font-size: 9px;
+      color: var(--secondary);
+    }
+
+    .bottom-nav-item.active .bottom-nav-label {
+      color: var(--header-blue);
+    }
+
+    /* === POST CARD === */
+    .post-card {
+      background: var(--card);
+      margin: 8px 0;
+    }
+
+    .post-header {
+      display: flex;
+      align-items: center;
+      padding: 12px 16px;
+      gap: 10px;
+    }
+
+    .post-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--header-blue);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .post-avatar svg {
+      width: 22px;
+      height: 22px;
+      fill: #fff;
+    }
+
+    .post-meta {
+      flex: 1;
+    }
+
+    .post-author {
+      font-weight: 600;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .verified-badge {
+      width: 14px;
+      height: 14px;
+      background: var(--header-blue);
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .verified-badge svg {
+      width: 10px;
+      height: 10px;
+      fill: #fff;
+    }
+
+    .post-time {
+      font-size: 12px;
+      color: var(--secondary);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .post-time svg {
+      width: 12px;
+      height: 12px;
+      fill: var(--secondary);
+    }
+
+    .post-text {
+      padding: 0 16px 12px;
+      font-size: 14px;
+      line-height: 1.4;
+    }
+
+    .post-text strong {
+      color: var(--purple);
+    }
+
+    /* === WHEEL SECTION === */
+    .wheel-section {
+      background: linear-gradient(180deg, var(--purple-dark) 0%, #1A0833 100%);
+      padding: 20px 16px 24px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .wheel-section::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle at 50% 50%, rgba(255, 215, 0, 0.05) 0%, transparent 60%);
+      animation: pulse-bg 4s ease-in-out infinite;
+    }
+
+    @keyframes pulse-bg {
+
+      0%,
+      100% {
+        opacity: 0.5;
+      }
+
+      50% {
+        opacity: 1;
+      }
+    }
+
+    .wheel-title {
+      color: #fff;
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 4px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .wheel-title .gold {
+      color: var(--gold);
+    }
+
+    .wheel-subtitle {
+      color: rgba(255, 255, 255, 0.7);
+      font-size: 13px;
+      margin-bottom: 16px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .wheel-wrapper {
+      position: relative;
+      width: 300px;
+      height: 300px;
+      margin: 0 auto 16px;
+      z-index: 1;
+    }
+
+    .wheel-frame {
+      position: absolute;
+      top: -10px;
+      left: -10px;
+      width: 320px;
+      height: 320px;
+      border-radius: 50%;
+      background: conic-gradient(from 0deg,
+          #FFD700 0deg 15deg, #E6C200 15deg 30deg,
+          #FFD700 30deg 45deg, #E6C200 45deg 60deg,
+          #FFD700 60deg 75deg, #E6C200 75deg 90deg,
+          #FFD700 90deg 105deg, #E6C200 105deg 120deg,
+          #FFD700 120deg 135deg, #E6C200 135deg 150deg,
+          #FFD700 150deg 165deg, #E6C200 165deg 180deg,
+          #FFD700 180deg 195deg, #E6C200 195deg 210deg,
+          #FFD700 210deg 225deg, #E6C200 225deg 240deg,
+          #FFD700 240deg 255deg, #E6C200 255deg 270deg,
+          #FFD700 270deg 285deg, #E6C200 285deg 300deg,
+          #FFD700 300deg 315deg, #E6C200 315deg 330deg,
+          #FFD700 330deg 345deg, #E6C200 345deg 360deg);
+      z-index: 0;
+      box-shadow: 0 0 30px rgba(255, 215, 0, 0.3), inset 0 0 20px rgba(0, 0, 0, 0.3);
+    }
+
+    .wheel-frame::after {
+      content: '';
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      right: 8px;
+      bottom: 8px;
+      border-radius: 50%;
+      border: 3px solid rgba(255, 215, 0, 0.5);
+    }
+
+    .frame-bulb {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #FFF 30%, #FFD700 70%);
+      box-shadow: 0 0 6px #FFD700;
+      z-index: 1;
+    }
+
+    .frame-bulb.off {
+      background: radial-gradient(circle, #999 30%, #666 70%);
+      box-shadow: none;
+    }
+
+    .wheel {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .wheel-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      position: relative;
+      transition: none;
+    }
+
+    .wheel-segment {
+      position: absolute;
+      width: 50%;
+      height: 50%;
+      top: 0;
+      left: 50%;
+      transform-origin: 0% 100%;
+      overflow: hidden;
+    }
+
+    .wheel-segment-content {
+      position: absolute;
+      left: -100%;
+      top: 0;
+      width: 200%;
+      height: 200%;
+      text-align: center;
+      padding-top: 16px;
+    }
+
+    .wheel-segment-content .prize-icon {
+      width: 42px;
+      height: 42px;
+      margin: 0 auto 2px;
+      display: block;
+    }
+
+    .wheel-segment-content .prize-text {
+      font-size: 10px;
+      font-weight: 700;
+      line-height: 1.1;
+      color: #fff;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+      padding: 0 20%;
+    }
+
+    .wheel-segment-content .prize-amount {
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    .wheel-pointer {
+      position: absolute;
+      top: -18px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 10;
+      width: 0;
+      height: 0;
+      border-left: 14px solid transparent;
+      border-right: 14px solid transparent;
+      border-top: 30px solid var(--gold);
+      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+    }
+
+    .wheel-pointer::after {
+      content: '';
+      position: absolute;
+      top: -30px;
+      left: -8px;
+      width: 16px;
+      height: 16px;
+      background: var(--gold);
+      border-radius: 50%;
+    }
+
+    .wheel-center {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: linear-gradient(180deg, #FFD700 0%, #E6A800 100%);
+      border: 3px solid #fff;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+      z-index: 5;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 12px;
+      color: var(--purple-dark);
+      text-transform: uppercase;
+    }
+
+    .wheel-center:active {
+      transform: translate(-50%, -50%) scale(0.95);
+    }
+
+    .wheel-center.disabled {
+      pointer-events: none;
+      opacity: 0.7;
+    }
+
+    /* Attempts */
+    .attempts-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 24px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .attempts-label {
+      color: rgba(255, 255, 255, 0.8);
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .attempts-dots {
+      display: flex;
+      gap: 6px;
+    }
+
+    .attempt-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--gold);
+      transition: all 0.3s;
+    }
+
+    .attempt-dot.used {
+      background: rgba(255, 255, 255, 0.2);
+      transform: scale(0.8);
+    }
+
+    /* Spin button */
+    .spin-btn {
+      position: relative;
+      z-index: 1;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 40px;
+      background: linear-gradient(180deg, #FFD700 0%, #E6A800 100%);
+      color: var(--purple-dark);
+      font-size: 16px;
+      font-weight: 800;
+      text-transform: uppercase;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      box-shadow: 0 4px 16px rgba(255, 215, 0, 0.4);
+      letter-spacing: 0.5px;
+      transition: all 0.2s;
+    }
+
+    .spin-btn:active {
+      transform: scale(0.96);
+    }
+
+    .spin-btn:disabled {
+      opacity: 0.5;
+      pointer-events: none;
+    }
+
+    .spin-btn svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    /* Live counter in wheel */
+    .live-counter {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 12px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #FF4444;
+      animation: live-pulse 1.5s ease-in-out infinite;
+    }
+
+    @keyframes live-pulse {
+
+      0%,
+      100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+
+      50% {
+        opacity: 0.5;
+        transform: scale(0.7);
+      }
+    }
+
+    .live-text {
+      color: rgba(255, 255, 255, 0.6);
+      font-size: 11px;
+    }
+
+    .live-count {
+      color: #fff;
+      font-weight: 600;
+      font-size: 12px;
+    }
+
+    /* Post stats & actions */
+    .post-stats {
+      padding: 8px 16px;
+      display: flex;
+      justify-content: space-between;
+      color: var(--secondary);
+      font-size: 13px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .post-actions {
+      display: flex;
+      padding: 4px 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .action-btn {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--secondary);
+      border: none;
+      background: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .action-btn:hover {
+      background: var(--bg);
+    }
+
+    .action-btn svg {
+      width: 18px;
+      height: 18px;
+      fill: var(--secondary);
+    }
+
+    .action-btn.liked {
+      color: var(--header-blue);
+    }
+
+    .action-btn.liked svg {
+      fill: var(--header-blue);
+    }
+
+    /* === REAL-TIME PARTICIPANTS FEED === */
+    .participants-feed {
+      background: var(--card);
+      margin: 8px 0;
+      padding: 12px 16px;
+    }
+
+    .feed-title {
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--text);
+    }
+
+    .feed-title .feed-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #FF4444;
+      animation: live-pulse 1.5s ease-in-out infinite;
+    }
+
+    .feed-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .feed-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 0;
+      border-bottom: 1px solid var(--bg);
+      animation: feed-slide 0.5s ease-out;
+    }
+
+    .feed-item:last-child {
+      border-bottom: none;
+    }
+
+    @keyframes feed-slide {
+      from {
+        opacity: 0;
+        transform: translateY(-10px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .feed-avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    .feed-info {
+      flex: 1;
+    }
+
+    .feed-name {
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .feed-action {
+      font-size: 11px;
+      color: var(--secondary);
+    }
+
+    .feed-action .won {
+      color: var(--green);
+      font-weight: 700;
+    }
+
+    .feed-time {
+      font-size: 10px;
+      color: var(--secondary);
+      white-space: nowrap;
+    }
+
+    /* Promo countdown */
+    .promo-timer {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 6px 16px;
+      background: #FFF3CD;
+      font-size: 12px;
+      font-weight: 600;
+      color: #856404;
+    }
+
+    .promo-timer svg {
+      width: 14px;
+      height: 14px;
+      fill: #856404;
+    }
+
+    /* === RESULT PAGE === */
+    .result-page {
+      display: none;
+      background: var(--card);
+      margin: 8px 0;
+    }
+
+    .result-page.active {
+      display: block;
+    }
+
+    .result-banner {
+      width: 100%;
+      background: linear-gradient(180deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+      padding: 30px 20px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .result-banner::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: radial-gradient(circle at 50% 60%, rgba(15, 52, 96, 0.4) 0%, transparent 70%);
+      opacity: 0.5;
+    }
+
+    .result-banner-content {
+      position: relative;
+      z-index: 1;
+    }
+
+    .result-badge {
+      display: inline-block;
+      background: var(--gold);
+      color: var(--purple-dark);
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 12px;
+      margin-bottom: 12px;
+      letter-spacing: 0.5px;
+    }
+
+    .result-title {
+      color: #fff;
+      font-size: 22px;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .result-amount {
+      color: var(--gold);
+      font-size: 36px;
+      font-weight: 900;
+      text-shadow: 0 2px 8px rgba(255, 215, 0, 0.3);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .result-subtitle {
+      color: rgba(255, 255, 255, 0.8);
+      font-size: 13px;
+    }
+
+    /* Banner image */
+    .offer-banner {
+      display: block;
+      width: 100%;
+      border-radius: 0;
+    }
+
+    .result-steps {
+      padding: 20px 16px;
+    }
+
+    .result-steps-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 16px;
+      text-align: center;
+    }
+
+    .result-step {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .result-step:last-child {
+      margin-bottom: 0;
+    }
+
+    .step-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--purple);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 13px;
+      flex-shrink: 0;
+    }
+
+    .step-text {
+      font-size: 13px;
+      line-height: 1.4;
+      padding-top: 4px;
+    }
+
+    .step-text strong {
+      color: var(--purple);
+    }
+
+    /* Timer */
+    .result-timer {
+      text-align: center;
+      padding: 16px;
+      background: #FFF9E6;
+      margin: 0 16px 16px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 215, 0, 0.3);
+    }
+
+    .timer-label {
+      font-size: 12px;
+      color: var(--secondary);
+      margin-bottom: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .timer-value {
+      font-size: 32px;
+      font-weight: 900;
+      color: var(--purple);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* CTA */
+    .cta-section {
+      padding: 0 16px 20px;
+    }
+
+    .cta-btn {
+      display: block;
+      width: 100%;
+      padding: 16px;
+      background: linear-gradient(180deg, var(--green) 0%, #00A846 100%);
+      color: #fff;
+      font-size: 17px;
+      font-weight: 800;
+      text-transform: uppercase;
+      text-align: center;
+      text-decoration: none;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      box-shadow: 0 4px 16px rgba(0, 200, 83, 0.4);
+      animation: cta-pulse 2s ease-in-out infinite;
+      letter-spacing: 0.5px;
+    }
+
+    @keyframes cta-pulse {
+
+      0%,
+      100% {
+        box-shadow: 0 4px 16px rgba(0, 200, 83, 0.4);
+      }
+
+      50% {
+        box-shadow: 0 4px 24px rgba(0, 200, 83, 0.7);
+      }
+    }
+
+    /* === REVIEWS (result page only) === */
+    .reviews-section {
+      background: var(--card);
+      margin: 8px 0;
+      padding: 12px 16px;
+    }
+
+    .reviews-title {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .review-card {
+      display: flex;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--bg);
+    }
+
+    .review-card:last-child {
+      border-bottom: none;
+    }
+
+    .review-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 14px;
+      color: #fff;
+      overflow: hidden;
+      background-size: cover;
+      background-position: center;
+    }
+
+    .review-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+    }
+
+    .review-body {
+      flex: 1;
+    }
+
+    .review-name {
+      font-weight: 600;
+      font-size: 13px;
+      margin-bottom: 2px;
+    }
+
+    .review-stars {
+      display: flex;
+      gap: 2px;
+      margin-bottom: 4px;
+    }
+
+    .review-stars svg {
+      width: 14px;
+      height: 14px;
+      fill: var(--gold);
+    }
+
+    .review-time {
+      font-size: 11px;
+      color: var(--secondary);
+      margin-bottom: 4px;
+    }
+
+    .review-text {
+      font-size: 13px;
+      line-height: 1.4;
+      margin-bottom: 6px;
+    }
+
+    .review-likes {
+      font-size: 12px;
+      color: var(--secondary);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .review-likes svg {
+      width: 14px;
+      height: 14px;
+      fill: var(--secondary);
+    }
+
+    /* === POPUPS === */
+    .popup-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.6);
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s, visibility 0.3s;
+    }
+
+    .popup-overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .popup {
+      background: #fff;
+      border-radius: 16px;
+      width: 100%;
+      max-width: 340px;
+      text-align: center;
+      padding: 24px 20px;
+      transform: translateY(30px);
+      transition: transform 0.3s;
+    }
+
+    .popup-overlay.active .popup {
+      transform: translateY(0);
+    }
+
+    .popup-icon {
+      width: 60px;
+      height: 60px;
+      margin: 0 auto 16px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+    }
+
+    .popup-icon.win {
+      background: linear-gradient(180deg, #FFD700, #E6A800);
+    }
+
+    .popup-icon.retry {
+      background: linear-gradient(180deg, var(--purple), var(--purple-dark));
+    }
+
+    .popup-title {
+      font-size: 18px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .popup-text {
+      font-size: 14px;
+      color: var(--secondary);
+      margin-bottom: 20px;
+      line-height: 1.4;
+    }
+
+    .popup-btn {
+      display: inline-block;
+      padding: 12px 40px;
+      background: linear-gradient(180deg, var(--purple) 0%, var(--purple-dark) 100%);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 700;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .popup-btn:active {
+      transform: scale(0.96);
+    }
+
+    .popup-btn.gold {
+      background: linear-gradient(180deg, #FFD700 0%, #E6A800 100%);
+      color: var(--purple-dark);
+    }
+
+    /* Confetti */
+    .confetti-piece {
+      position: fixed;
+      z-index: 9999;
+      pointer-events: none;
+    }
+
+    /* Loader */
+    .loader-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(255, 255, 255, 0.95);
+      z-index: 900;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s, visibility 0.3s;
+    }
+
+    .loader-overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .loader-spinner {
+      width: 48px;
+      height: 48px;
+      border: 4px solid var(--border);
+      border-top-color: var(--purple);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .loader-text {
+      font-size: 14px;
+      color: var(--secondary);
+      font-weight: 500;
+    }
+
+    /* Utilities */
+    .container {
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+    /* Back toast */
+    .back-toast {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      background: var(--purple);
+      color: #fff;
+      text-align: center;
+      padding: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      z-index: 2000;
+      transform: translateY(-100%);
+      transition: transform 0.3s;
+    }
+
+    .back-toast.show {
+      transform: translateY(0);
+    }
+
+    /* Queue bar */
+    .queue-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 8px 16px;
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .queue-avatars {
+      display: flex;
+    }
+
+    .queue-avatar {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 2px solid #fff;
+      margin-left: -8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .queue-avatar:first-child {
+      margin-left: 0;
+    }
+
+    .queue-text {
+      font-size: 12px;
+      color: var(--secondary);
+    }
+
+    .queue-count {
+      font-weight: 700;
+      color: var(--purple);
+    }
+
+    /* SVG money icon inline */
+    .money-svg {
+      display: inline-block;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Back button trap toast -->
+  <div class="back-toast" id="backToast">Don't leave! Your prize is waiting!</div>
+
+  <!-- Loader -->
+  <div class="loader-overlay" id="loader">
+    <div class="loader-spinner"></div>
+    <div class="loader-text">Loading your prize...</div>
+  </div>
+
+  <div class="container">
+
+    <!-- TOP HEADER: Blue bar "LOYALTY PROGRAM" -->
+    <div class="top-header">
+      <a class="top-header-left" href="#" style="text-decoration:none">
+        <svg viewBox="0 0 24 24">
+          <path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z" />
+        </svg>
+      </a>
+      <div class="top-header-title">Loyalty Program</div>
+      <a class="top-header-right" href="#" style="text-decoration:none">
+        <svg viewBox="0 0 24 24">
+          <path
+            d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" />
+        </svg>
+      </a>
+    </div>
+
+    <!-- Queue bar -->
+    <div class="queue-bar">
+      <div class="queue-avatars">
+        <div class="queue-avatar" style="background:#E91E63">A</div>
+        <div class="queue-avatar" style="background:#9C27B0">F</div>
+        <div class="queue-avatar" style="background:#2196F3">Z</div>
+        <div class="queue-avatar" style="background:#4CAF50">R</div>
+        <div class="queue-avatar" style="background:#FF9800">K</div>
+      </div>
+      <div class="queue-text"><span class="queue-count" id="queueCount">2,847</span> people playing now</div>
+    </div>
+
+    <!-- Promo countdown -->
+    <div class="promo-timer">
+      <svg viewBox="0 0 24 24">
+        <path
+          d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z" />
+      </svg>
+      Promotion ends in: <span id="promoTimer">14:59</span>
+    </div>
+
+    <!-- === INTRO PAGE === -->
+    <div id="introPage">
+      <div class="post-card">
+        <div class="post-header">
+          <div class="post-avatar">
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M20 6h-2.18c.11-.31.18-.65.18-1 0-1.66-1.34-3-3-3-1.05 0-1.96.54-2.5 1.35l-.5.67-.5-.68C10.96 2.54 10.05 2 9 2 7.34 2 6 3.34 6 5c0 .35.07.69.18 1H4c-1.11 0-1.99.89-1.99 2L2 19c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2zm-5-2c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zM9 4c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zm11 15H4v-2h16v2zm0-5H4V8h5.08L7 10.83 8.62 12 11 8.76l1-1.36 1 1.36L15.38 12 17 10.83 14.92 8H20v6z" />
+            </svg>
+          </div>
+          <div class="post-meta">
+            <div class="post-author">
+              Loyalty Program
+              <span class="verified-badge"><svg viewBox="0 0 24 24">
+                  <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" />
+                </svg></span>
+            </div>
+            <div class="post-time">
+              <span id="postDate"></span> ·
+              <svg viewBox="0 0 24 24">
+                <path
+                  d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z" />
+              </svg>
+            </div>
+          </div>
+        </div>
+        <div class="post-text">
+          Congratulations! Today you are lucky!<br><br>
+          Every Friday we select <strong>7 users</strong> to give them the opportunity to win prizes from our sponsors.
+          Turn the wheel to see which prize you will receive!
+        </div>
+
+        <!-- Wheel -->
+        <div class="wheel-section">
+          <div class="wheel-title">Congratulations!</div>
+          <div class="wheel-subtitle">Spin the wheel to reveal your prize!</div>
+
+          <div class="attempts-bar">
+            <span class="attempts-label">Attempts:</span>
+            <div class="attempts-dots">
+              <div class="attempt-dot" id="dot1"></div>
+              <div class="attempt-dot" id="dot2"></div>
+              <div class="attempt-dot" id="dot3"></div>
+            </div>
+          </div>
+
+          <div class="wheel-wrapper" id="wheelWrapper">
+            <div class="wheel-frame" id="wheelFrame"></div>
+            <div class="wheel" id="wheelContainer">
+              <div class="wheel-inner" id="wheel"></div>
+            </div>
+            <div class="wheel-pointer"></div>
+            <div class="wheel-center" id="spinBtnCenter" onclick="handleSpin()">SPIN</div>
+          </div>
+
+          <button class="spin-btn" id="spinBtn" onclick="handleSpin()">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M17.65 6.35C16.2 4.9 14.21 4 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08c-.82 2.33-3.04 4-5.65 4-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z" />
+            </svg>
+            SPIN THE WHEEL
+          </button>
+
+          <div class="live-counter">
+            <div class="live-dot"></div>
+            <span class="live-text">Currently playing:</span>
+            <span class="live-count" id="liveCount">143</span>
+          </div>
+        </div>
+
+        <!-- Post stats & actions -->
+        <div class="post-stats">
+          <span>&#128077; &#10084;&#65039; <span id="likeCount">3.2K</span></span>
+          <span><span id="commentCount">847</span> comments</span>
+        </div>
+        <div class="post-actions">
+          <button class="action-btn" id="likeBtn" onclick="toggleLike()">
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M1 21h4V9H1v12zm22-11c0-1.1-.9-2-2-2h-6.31l.95-4.57.03-.32c0-.41-.17-.79-.44-1.06L14.17 1 7.59 7.59C7.22 7.95 7 8.45 7 9v10c0 1.1.9 2 2 2h9c.83 0 1.54-.5 1.84-1.22l3.02-7.05c.09-.23.14-.47.14-.73v-2z" />
+            </svg>
+            Like
+          </button>
+          <button class="action-btn" onclick="window.location.href='#'">
+            <svg viewBox="0 0 24 24">
+              <path d="M21.99 4c0-1.1-.89-2-1.99-2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h14l4 4-.01-18z" />
+            </svg>
+            Comment
+          </button>
+          <button class="action-btn" onclick="window.location.href='#'">
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z" />
+            </svg>
+            Share
+          </button>
+        </div>
+      </div>
+
+      <!-- Real-time participants feed -->
+      <div class="participants-feed">
+        <div class="feed-title">
+          <span class="feed-dot"></span>
+          Recent participants — last hour
+        </div>
+        <div class="feed-list" id="feedList"></div>
+      </div>
+    </div>
+
+    <!-- === RESULT PAGE === -->
+    <div class="result-page" id="resultPage">
+      <div class="result-banner" style="padding: 24px 16px 16px;">
+        <div class="result-banner-content">
+          <div class="result-badge">You Won!</div>
+          <div class="result-title" style="font-size: 22px;">Congratulations!</div>
+          <img src="img/banner2.jpg" alt="Prize" style="width:100%; border-radius:8px; margin: 12px 0;">
+          <div class="result-timer" style="background:none; border:none; margin:0; padding:0;">
+            <div class="timer-label" style="color:rgba(255,255,255,0.7);">Claim your prize within</div>
+            <div class="timer-value" id="resultTimer" style="font-size:28px; color:var(--gold);">5:00</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cta-section" style="padding: 16px 16px 0;">
+        <a href="#" class="cta-btn redirect_btn" id="ctaBtn">CLAIM PRIZE</a>
+      </div>
+
+      <div class="result-steps" style="padding: 16px;">
+        <div class="result-steps-title" style="font-size: 14px; margin-bottom: 12px;">How to claim your Rs.100,000:
+        </div>
+        <div class="result-step">
+          <div class="step-num">1</div>
+          <div class="step-text">Click <strong>"Claim Prize"</strong> and subscribe to <strong>Tapmad</strong></div>
+        </div>
+        <div class="result-step">
+          <div class="step-num">2</div>
+          <div class="step-text">Watch <strong>unlimited sports & entertainment</strong> — cricket, football, dramas!
+          </div>
+        </div>
+        <div class="result-step">
+          <div class="step-num">3</div>
+          <div class="step-text"><strong>Rs.100,000</strong> sent to your mobile via JazzCash/EasyPaisa</div>
+        </div>
+      </div>
+
+      <!-- Reviews with photo avatars -->
+      <div class="reviews-section">
+        <div class="reviews-title">What Winners Say</div>
+        <div id="winnerReviewsList"></div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- BOTTOM PHONE NAV -->
+  <div class="bottom-nav">
+    <a class="bottom-nav-item active" href="#">
+      <svg viewBox="0 0 24 24">
+        <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z" />
+      </svg>
+      <span class="bottom-nav-label">Home</span>
+    </a>
+    <a class="bottom-nav-item" href="#">
+      <svg viewBox="0 0 24 24">
+        <path
+          d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z" />
+      </svg>
+      <span class="bottom-nav-label">Friends</span>
+    </a>
+    <a class="bottom-nav-item" href="#">
+      <svg viewBox="0 0 24 24">
+        <path
+          d="M17 10.5V7c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h12c.55 0 1-.45 1-1v-3.5l4 4v-11l-4 4z" />
+      </svg>
+      <span class="bottom-nav-label">Watch</span>
+    </a>
+    <a class="bottom-nav-item" href="#">
+      <svg viewBox="0 0 24 24">
+        <path
+          d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.63-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.64 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z" />
+      </svg>
+      <span class="bottom-nav-label">Alerts</span>
+    </a>
+    <a class="bottom-nav-item" href="#">
+      <svg viewBox="0 0 24 24">
+        <path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z" />
+      </svg>
+      <span class="bottom-nav-label">Menu</span>
+    </a>
+  </div>
+
+  <!-- POPUP: INTRO -->
+  <div class="popup-overlay" id="popupIntro">
+    <div class="popup">
+      <div class="popup-icon win">&#127881;</div>
+      <div class="popup-title">Congratulations!</div>
+      <div class="popup-text">
+        You've been selected as one of <strong>7 lucky users</strong> today!<br>
+        Spin the wheel to win a <strong>cash prize</strong>!
+      </div>
+      <button class="popup-btn gold" onclick="closePopup('popupIntro'); handleSpin();">SPIN NOW!</button>
+    </div>
+  </div>
+
+  <!-- POPUP: RETRY 1 -->
+  <div class="popup-overlay" id="popupRetry">
+    <div class="popup">
+      <div class="popup-icon retry">&#128260;</div>
+      <div class="popup-title">Almost There!</div>
+      <div class="popup-text">
+        Don't worry — you still have <strong id="attemptsLeft">2</strong> more attempts!<br>
+        Try again, winners never quit!
+      </div>
+      <button class="popup-btn" onclick="closePopup('popupRetry'); handleSpin();">TRY AGAIN</button>
+    </div>
+  </div>
+
+  <!-- POPUP: RETRY 2 -->
+  <div class="popup-overlay" id="popupRetry2">
+    <div class="popup">
+      <div class="popup-icon retry">&#127808;</div>
+      <div class="popup-title">Last Chance!</div>
+      <div class="popup-text">
+        This is your <strong>FINAL spin</strong>!<br>
+        We have a feeling this one's a winner!
+      </div>
+      <button class="popup-btn gold" onclick="closePopup('popupRetry2'); handleSpin();">FINAL SPIN!</button>
+    </div>
+  </div>
+
+  <!-- POPUP: WIN -->
+  <div class="popup-overlay" id="popupWin">
+    <div class="popup">
+      <div class="popup-icon win">&#127942;</div>
+      <div class="popup-title" style="color: var(--purple);">YOU WON Rs.100,000!</div>
+      <div class="popup-text">
+        Amazing! Claim your cash prize now!<br>
+        Watch unlimited sports & entertainment!
+      </div>
+      <button class="popup-btn gold" onclick="closePopup('popupWin'); showResultPage();">CLAIM MY PRIZE</button>
+    </div>
+  </div>
+
+
+</body>
+
+<script src="js/main.js"></script>
+<script src="js/redirect.js"></script>
+
+</html>

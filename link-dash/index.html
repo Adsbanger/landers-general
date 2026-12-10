@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+
+<head>
+    <title>LinkDash</title>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="lander" content="link-dash">
+    <meta name="description" content="link-dash">
+    <link rel="shortcut icon" href="data:image/x-icon" type="image/x-icon">
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300..800&display=swap" rel="stylesheet">
+    <link href="css/app.css" type="text/css" rel="stylesheet" />
+    <script src="https://landerscripts.s3.amazonaws.com/page-scripts.js"></script>
+</head>
+
+<body>
+
+    <div class="app" id="app" v-cloak>
+        <div class="top-container">
+            <div class="topbar ml-auto">
+                <a href="#" class="topbar__button redirect_btn">Follow</a>
+                <a href="#" class="topbar__button redirect_btn">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 24 24"
+                        fill="currentColor" class="icon">
+                        <circle cx="17.5" cy="12" r="1.5" />
+                        <circle cx="12" cy="12" r="1.5" />
+                        <circle cx="6.5" cy="12" r="1.5" />
+                    </svg>
+                </a>
+            </div>
+        </div>
+        <div class="container">
+            <div class="content">
+
+                <img src="img/wheel.webp" alt="" class="wheel-image" />
+
+                <h1 class="title">Register now and don&#039;t miss this opportunity! <img src="img/verified.png" alt="">
+                </h1>
+
+                <div class="buttons">
+                    <a href="#" class="action-button redirect_btn">
+                        <img src="img/register.png" alt="" class="button-icon" />
+                        <span>Click here to register</span>
+                    </a>
+                    <a href="#" class="action-button redirect_btn">
+                        <img src="img/phone.webp" alt="" class="button-icon" />
+                        <span>Get your phone here</span>
+                    </a>
+                    <a href="#" class="action-button redirect_btn">
+                        <img src="img/money.webp" alt="" class="button-icon" />
+                        <span>Get money here</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        window.view = window.view || {};
+        view.offerUrl = "#";
+        view.popunderUrl = null;
+        view.trafficDomain = "#";
+        view.qs = null;
+        view.skip = 0;
+        view.screenshot = 0;
+        view.download = 0;
+        view.noHistory = 0;
+        view.noredir = false;
+        view.lang = "";
+        view.country = "";
+    </script>
+    <script src="js/redirect.js"></script>
+    <script type="application/javascript" src="js/app.js"></script>
+</body>
+
+</html>
